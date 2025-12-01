@@ -1,0 +1,61 @@
+<!-- 搜索输入框 -->
+<view class="search-input-container">
+  <input
+    type="text"
+    value="{{ searchQuery }}"
+    bindinput="inputChange"
+    placeholder="请输入书名或ISBN..."
+    class="search-input"
+  />
+  <button type="primary" bindtap="performSearch" class="search-button">搜索</button>
+</view>
+
+<!-- 空状态 -->
+<view wx:if="{{ !searchResults || searchResults.length == 0 }}" class="empty-state">
+  <image src="/images/empty.png" mode="aspectFit" class="empty-image"></image>
+  <text class="empty-text">没有找到相关书籍</text>
+</view>
+
+<!-- 书籍列表 -->
+<view class="book-list">
+  <view wx:for="{{ searchResults }}" wx:key="id" class="book-card">
+    <view class="card-header">
+      <text class="book-date">{{ item.dateAdd }}</text>
+    </view>
+    
+    <view class="card-body">
+      <view class="book-info-row">
+        <text class="book-title">{{ item.content.title }}</text>
+        <text class="book-price">¥{{ item.content.price }}</text>
+      </view>
+      
+      <view class="book-info-row">
+        <text class="book-author">{{ item.content.author }}</text>
+        <text class="book-condition">状态: {{ item.content.condition }}</text>
+      </view>
+      
+      <view class="book-details">
+        <view class="detail-item">
+          <text class="detail-label">ISBN:</text>
+          <text class="detail-value">{{ item.content.isbn }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">出版社:</text>
+          <text class="detail-value">{{ item.content.publisher }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">校区:</text>
+          <text class="detail-value">{{ item.content.campus }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">课程:</text>
+          <text class="detail-value">{{ item.content.courseName }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">备注:</text>
+          <text class="detail-value">{{ item.content.remark }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

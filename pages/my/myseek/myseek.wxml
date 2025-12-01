@@ -1,0 +1,51 @@
+<text class="title">我的求购</text>
+<!-- 空状态 -->
+<view wx:if="{{ !jsonList || jsonList.length == 0 }}" class="empty-state">
+  <image src="/images/blank.png" mode="aspectFit" class="empty-image"></image>
+  <text class="empty-text">暂无二手书信息</text>
+</view>
+
+<!-- 书籍列表 -->
+<view class="book-list">
+  <view wx:for="{{ jsonList }}" wx:key="id" class="book-card">
+    <view class="card-header">
+      <text class="book-date">{{ item.dateAdd }}</text>
+      <text class="delete-button" data-id="{{ item.id }}" bindtap="jsonDeleteV2">删除</text>
+    </view>
+    
+    <view class="card-body">
+      <view class="book-info-row">
+        <text class="book-title">{{ item.content.title }}</text>
+        <text class="book-price">¥{{ item.content.price }}</text>
+      </view>
+      
+      <view class="book-info-row">
+        <text class="book-author">{{ item.content.author }}</text>
+        <text class="book-condition">状态: {{ item.content.condition }}</text>
+      </view>
+      
+      <view class="book-details">
+        <view class="detail-item">
+          <text class="detail-label">ISBN:</text>
+          <text class="detail-value">{{ item.content.isbn }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">出版社:</text>
+          <text class="detail-value">{{ item.content.publisher }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">校区:</text>
+          <text class="detail-value">{{ item.content.campus }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">课程:</text>
+          <text class="detail-value">{{ item.content.courseName }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">备注:</text>
+          <text class="detail-value">{{ item.content.remark }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

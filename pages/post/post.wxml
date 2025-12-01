@@ -1,0 +1,133 @@
+<view class="page-container">
+  <!-- 顶部背景 -->
+  <view class="header-bg">
+    <view class="header-content animate-fade-in">
+      <text class="page-title">发布图书</text>
+      <text class="page-subtitle">Publish Your Book</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-wrapper">
+    
+    <!-- 顶部提示条 -->
+    <view class="notice-bar animate-slide-up" style="animation-delay: 0.1s">
+      <text class="iconfont icon-info">ⓘ</text> 
+      请先在“我的”里设置联系方式，以便买家联系您
+    </view>
+
+    <!-- 卡片1：图书基本信息 -->
+    <view class="info-card animate-slide-up" style="animation-delay: 0.2s">
+      <view class="card-title">基本信息</view>
+      
+      <!-- ISBN 扫码行 -->
+      <view class="form-row isbn-row">
+        <view class="label">ISBN</view>
+        <view class="input-group-scan">
+          <input class="custom-input" placeholder="输入ISBN或扫码" bindblur="inputBookISBN" value="{{bookISBN}}" placeholder-class="ph-style"/>
+          <view class="scan-btn" bindtap="scanBookISBN">
+            <image src="../../images/scan.png" mode="aspectFit"></image>
+          </view>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+
+      <!-- 普通输入行 -->
+      <view class="form-row">
+        <view class="label">书名</view>
+        <input class="custom-input" placeholder="请输入书名" bindinput="bindBookNameInput" value="{{bookName}}" placeholder-class="ph-style"/>
+      </view>
+
+      <view class="form-row">
+        <view class="label">作者</view>
+        <input class="custom-input" placeholder="请输入作者" bindinput="bindBookAuthorInput" value="{{bookAuthor}}" placeholder-class="ph-style"/>
+      </view>
+
+      <view class="form-row">
+        <view class="label">出版社</view>
+        <input class="custom-input" placeholder="请输入出版社" bindinput="bindBookPressInput" value="{{bookPress}}" placeholder-class="ph-style"/>
+      </view>
+
+      <view class="form-row">
+        <view class="label">原价</view>
+        <input class="custom-input" placeholder="书籍定价" bindinput="bindBookPriceInput" value="{{bookPrice}}" type="digit" placeholder-class="ph-style"/>
+      </view>
+
+      <view class="form-row">
+        <view class="label">分类</view>
+        <picker bindchange="bindBookTypeChange" value="{{bookType}}" range="{{bookTypes}}" class="custom-picker">
+          <view class="picker-inner">
+            <text class="{{bookTypes[bookType] ? 'picker-val' : 'picker-ph'}}">{{bookTypes[bookType] || '请选择分类'}}</text>
+            <text class="arrow">></text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 卡片2：出售详情 -->
+    <view class="info-card animate-slide-up" style="animation-delay: 0.3s">
+      <view class="card-title">出售详情</view>
+
+      <!-- 开关行 -->
+      <view class="form-row switch-row">
+        <view class="label">教材教辅</view>
+        <switch checked="{{isTextbook}}" bindchange="bindNeedCourse" color="#764ba2" style="transform: scale(0.8);"/>
+      </view>
+
+      <!-- 动态显示课程名 -->
+      <view class="form-row bg-gray" wx:if="{{isTextbook}}">
+        <view class="label">课程名称</view>
+        <input class="custom-input" placeholder="请输入对应课程名称" bindinput="bindCourseInput" value="{{courseName}}" placeholder-class="ph-style"/>
+      </view>
+
+      <view class="form-row">
+        <view class="label">所在校区</view>
+        <picker bindchange="bindCampusChange" value="{{campusIndex}}" range="{{campus}}" class="custom-picker">
+           <view class="picker-inner">
+            <text class="picker-val">{{campus[campusIndex]}}</text>
+            <text class="arrow">></text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <view class="label">书籍成色</view>
+        <picker bindchange="bindConditionChange" value="{{conditionIndex}}" range="{{conditions}}" class="custom-picker">
+           <view class="picker-inner">
+            <text class="picker-val">{{conditions[conditionIndex]}}</text>
+            <text class="arrow">></text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 售价高亮 -->
+      <view class="form-row price-row">
+        <view class="label">出售价格</view>
+        <view class="price-input-wrap">
+          <text class="currency">¥</text>
+          <input class="price-input" placeholder="0.00" bindinput="bindCurrentPriceInput" type="digit" value="{{currentPrice}}" placeholder-class="ph-style"/>
+        </view>
+      </view>
+
+      <view class="form-col">
+        <view class="label">备注说明</view>
+        <textarea class="custom-textarea" bindinput="bindPostRemarkInput" placeholder="描述一下书况，增加售出概率..." value="{{postRemark}}" placeholder-class="ph-style" auto-height />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="footer-btn-area animate-slide-up" style="animation-delay: 0.4s">
+      <button 
+        class="submit-btn" 
+        disabled="{{bookISBN == ''||bookName == ''||bookAuthor == ''||bookPress == ''||bookPrice == ''||(isTextbook==true&&courseName=='')||currentPrice ==''||buttonLoading}}" 
+        loading="{{buttonLoading}}" 
+        bindtap="bindSubmit"
+        hover-class="btn-hover"
+      >
+        立即发布
+      </button>
+    </view>
+
+  </view>
+</view>

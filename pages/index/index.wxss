@@ -1,0 +1,262 @@
+/* 全局背景 */
+page {
+    background-color: #f5f7fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+    padding-bottom: 40rpx;
+  }
+  
+  /* --- 1. 顶部搜索区 (渐变背景) --- */
+  .search-container {
+    width: 100%;
+    height: 180rpx; /* 增加高度 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* 蓝紫渐变 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx 30rpx 60rpx 30rpx; /* 底部留出空间 */
+    box-sizing: border-box;
+    border-bottom-left-radius: 40rpx;
+    border-bottom-right-radius: 40rpx;
+    position: relative;
+    z-index: 10;
+  }
+  
+  .search_ico {
+    width: 200rpx; /* 调整logo大小 */
+    height: 80rpx;
+  }
+  
+  /* 搜索按钮伪装成输入框 */
+  .search-button {
+    flex: 1;
+    margin-left: 30rpx;
+    margin-right: 0;
+    background-color: rgba(255, 255, 255, 0.2); /* 半透明白 */
+    border: 1rpx solid rgba(255, 255, 255, 0.3);
+    border-radius: 40rpx;
+    height: 70rpx;
+    line-height: 70rpx;
+    font-size: 28rpx;
+    color: #fff;
+    text-align: left;
+    padding-left: 30rpx;
+    display: flex;
+    align-items: center;
+  }
+  
+  .search-icon {
+    margin-right: 10rpx;
+    font-size: 24rpx;
+  }
+  
+  /* --- 2. 标题栏 (浮动在搜索栏下方) --- */
+  .bar {
+    margin-top: -40rpx; /* 向上负边距，嵌入渐变背景 */
+    position: relative;
+    z-index: 11;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20rpx;
+  }
+  
+  .review {
+    background: #fff;
+    padding: 10rpx 40rpx;
+    border-radius: 40rpx;
+    box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.1);
+    color: #667eea;
+    font-weight: bold;
+    font-size: 30rpx;
+    display: flex;
+    align-items: center;
+    letter-spacing: 2rpx;
+  }
+  
+  /* --- 3. 分类栏 (胶囊样式) --- */
+  .category-container {
+    width: 100%;
+    margin-bottom: 20rpx;
+    white-space: nowrap;
+  }
+  
+  .category-extra {
+    padding: 10rpx 30rpx;
+    display: flex;
+    flex-wrap: nowrap; /* 不换行，横向滚动 */
+  }
+  
+  .category-item {
+    display: inline-block;
+    padding: 10rpx 24rpx;
+    margin-right: 20rpx;
+    background: #fff;
+    border-radius: 30rpx;
+    color: #718096;
+    font-size: 26rpx;
+    border: 1rpx solid #edf2f7;
+    transition: all 0.2s;
+  }
+  
+  /* 选中状态 */
+  .category-item.active {
+    background: #667eea; /* 主题色 */
+    color: #fff;
+    border-color: #667eea;
+    box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.4);
+    font-weight: 600;
+  }
+  
+  /* --- 4. 书籍列表与卡片 --- */
+  .book-list {
+    padding: 0 30rpx;
+  }
+  
+  .book-card {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 30rpx;
+    padding: 0; /* 内部padding由子元素控制 */
+    box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    opacity: 0;
+  }
+  
+  /* 头部：日期和删除 */
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx 30rpx;
+    border-bottom: 1rpx solid #f0f2f5;
+  }
+  
+  .book-date {
+    font-size: 24rpx;
+    color: #a0aec0;
+  }
+  
+  .delete-button {
+    font-size: 22rpx;
+    color: #fff;
+    background: #ff6b6b; /* 珊瑚红 */
+    padding: 6rpx 20rpx;
+    border-radius: 20rpx;
+  }
+  
+  /* 主体内容 */
+  .card-body {
+    padding: 30rpx;
+  }
+  
+  .book-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16rpx;
+  }
+  
+  .book-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #2d3748;
+    flex: 1;
+    margin-right: 20rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  
+  .book-price {
+    font-size: 36rpx;
+    color: #e53e3e;
+    font-weight: 800;
+    font-family: 'DIN Alternate', sans-serif;
+  }
+  
+  .book-author {
+    font-size: 26rpx;
+    color: #718096;
+  }
+  
+  .book-condition {
+    font-size: 22rpx;
+    color: #667eea;
+    background: #ebf4ff;
+    padding: 4rpx 12rpx;
+    border-radius: 8rpx;
+  }
+  
+  /* --- 详情网格 (两列排布) --- */
+  .book-details {
+    margin-top: 24rpx;
+    background: #f8fafc;
+    border-radius: 12rpx;
+    padding: 20rpx;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 两列 */
+    gap: 12rpx 20rpx;
+  }
+  
+  .detail-item {
+    display: flex;
+    font-size: 24rpx;
+    line-height: 1.4;
+    overflow: hidden;
+  }
+  
+  /* 备注占满一行 */
+  .full-width {
+    grid-column: span 2;
+    border-top: 1rpx dashed #e2e8f0;
+    padding-top: 10rpx;
+    margin-top: 6rpx;
+  }
+  
+  .detail-label {
+    color: #a0aec0;
+    margin-right: 10rpx;
+    white-space: nowrap;
+  }
+  
+  .detail-value {
+    color: #4a5568;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .full-width .detail-value {
+    white-space: normal;
+  }
+  
+  /* 卖家信息 (右下角) */
+  .seller-info {
+    grid-column: span 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 10rpx;
+    padding-top: 10rpx;
+    border-top: 1rpx solid #edf2f7;
+  }
+  
+  .seller-label {
+    font-size: 22rpx;
+    color: #a0aec0;
+    margin-right: 6rpx;
+  }
+  
+  .seller-value {
+    font-size: 24rpx;
+    font-weight: bold;
+    color: #667eea;
+  }
+  
+  /* 动画 */
+  @keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(30rpx); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-slide-up {
+    animation: slideUpFade 0.6s ease-out forwards;
+  }

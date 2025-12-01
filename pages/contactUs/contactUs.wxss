@@ -1,0 +1,269 @@
+/* contactUs.wxss */
+/* 全局设置 */
+page {
+    background-color: #f5f7fa; /* 柔和的灰底 */
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei', sans-serif;
+    box-sizing: border-box;
+  }
+  
+  .page-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+  }
+  
+  /* 顶部渐变背景 */
+  .header-bg {
+    height: 320rpx;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* 蓝紫渐变 */
+    border-bottom-left-radius: 40rpx;
+    border-bottom-right-radius: 40rpx;
+    padding: 40rpx;
+    color: #fff;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0;
+    box-sizing: border-box;
+  }
+  
+  .header-content {
+    margin-top: 20rpx;
+  }
+  
+  .page-title {
+    font-size: 48rpx;
+    font-weight: bold;
+    display: block;
+    letter-spacing: 2rpx;
+  }
+  
+  .page-subtitle {
+    font-size: 24rpx;
+    opacity: 0.8;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 4rpx;
+  }
+  
+  /* 内容容器，向上偏移覆盖背景 */
+  .content-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 0 30rpx;
+    margin-top: 0rpx; /* 让卡片盖住背景 */
+    padding-bottom: 60rpx;
+  }
+  
+  /* 卡片通用样式 */
+  .info-card {
+    background: #fff;
+    border-radius: 24rpx;
+    padding: 40rpx;
+    margin-bottom: 30rpx;
+    box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.08); /* 弥散阴影 */
+    opacity: 0; /* 初始隐藏，用于动画 */
+  }
+  
+  /* 进场动画关键帧 */
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(40rpx);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slideUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  
+  /* 书籍信息头部 */
+  .book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30rpx;
+  }
+  
+  .book-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #2d3748;
+    line-height: 1.4;
+    flex: 1;
+    margin-right: 20rpx;
+  }
+  
+  .book-status {
+    background-color: #e2e8f0;
+    color: #4a5568;
+    font-size: 22rpx;
+    padding: 8rpx 16rpx;
+    border-radius: 30rpx;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  
+  .divider {
+    height: 2rpx;
+    background: #edf2f7;
+    margin-bottom: 30rpx;
+  }
+  
+  /* 信息网格布局 */
+  .info-grid {
+    margin-bottom: 30rpx;
+  }
+  
+  .info-row {
+    display: flex;
+    margin-bottom: 16rpx;
+    align-items: baseline;
+  }
+  
+  .label {
+    color: #a0aec0;
+    font-size: 26rpx;
+    width: 90rpx;
+    flex-shrink: 0;
+  }
+  
+  .value {
+    color: #4a5568;
+    font-size: 28rpx;
+    line-height: 1.5;
+  }
+  
+  .remark-text {
+    font-style: italic;
+    color: #718096;
+    background: #f7fafc;
+    padding: 10rpx 20rpx;
+    border-radius: 12rpx;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 26rpx;
+  }
+  
+  /* 价格区域 */
+  .price-section {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    margin-top: 20rpx;
+  }
+  
+  .price-label {
+    font-size: 24rpx;
+    color: #718096;
+    margin-right: 10rpx;
+  }
+  
+  .price-symbol {
+    font-size: 32rpx;
+    color: #ff6b6b;
+    font-weight: bold;
+  }
+  
+  .price-num {
+    font-size: 48rpx;
+    color: #ff6b6b;
+    font-weight: 800;
+    font-family: 'DIN Alternate', sans-serif; /* 数字专用字体 */
+  }
+  
+  /* 卖家信息卡片特定样式 */
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30rpx;
+  }
+  
+  .icon-box {
+    background: #ebf4ff;
+    width: 60rpx;
+    height: 60rpx;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30rpx;
+    margin-right: 20rpx;
+  }
+  
+  .section-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #2d3748;
+  }
+  
+  .seller-name-row {
+    display: flex;
+    margin-bottom: 30rpx;
+    padding-left: 10rpx;
+  }
+  
+  .seller-name-row .bold {
+    font-weight: 600;
+    font-size: 30rpx;
+    color: #2d3748;
+  }
+  
+  /* 联系方式列表 */
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .contact-item {
+    display: flex;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 20rpx;
+    border-radius: 16rpx;
+    transition: all 0.2s;
+    border: 1rpx solid transparent;
+  }
+  
+  /* 点击态效果 */
+  .hover-btn {
+    background: #edf2f7;
+    transform: scale(0.98);
+  }
+  
+  .contact-icon {
+    font-size: 20rpx;
+    color: #fff;
+    padding: 6rpx 12rpx;
+    border-radius: 8rpx;
+    margin-right: 20rpx;
+    font-weight: bold;
+    min-width: 50rpx;
+    text-align: center;
+  }
+  
+  .qq-bg { background: #4facfe; }
+  .wx-bg { background: #00c6fb; }
+  .ph-bg { background: #fa709a; }
+  
+  .contact-text {
+    flex: 1;
+    font-size: 28rpx;
+    color: #2d3748;
+    font-family: 'Courier New', monospace; /* 等宽字体适合数字 */
+    font-weight: 500;
+  }
+  
+  .copy-hint {
+    font-size: 22rpx;
+    color: #cbd5e0;
+    border: 1rpx solid #e2e8f0;
+    padding: 4rpx 12rpx;
+    border-radius: 20rpx;
+  }

@@ -1,0 +1,141 @@
+/* contactUs.wxss */
+
+/* --- 1. 全局容器与背景 (保持统一) --- */
+page {
+    background-color: #f5f7fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+  }
+  
+  .page-container {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+  }
+  
+  .header-bg {
+    height: 360rpx; /* 加高一点背景，包容性更强 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* 冷色调背景 */
+    border-bottom-left-radius: 50rpx;
+    border-bottom-right-radius: 50rpx;
+    padding: 50rpx 40rpx;
+    color: #fff;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0;
+    box-sizing: border-box;
+  }
+  
+  .page-title {
+    font-size: 56rpx;
+    font-weight: 800;
+    display: block;
+    letter-spacing: 2rpx;
+  }
+  
+  .page-subtitle {
+    font-size: 26rpx;
+    opacity: 0.7;
+    letter-spacing: 4rpx;
+    text-transform: uppercase;
+    margin-top: 10rpx;
+    display: block;
+  }
+  
+  /* --- 2. 内容区域 --- */
+  .content-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 0 40rpx;
+    margin-top: 0rpx; /* 卡片上移 */
+  }
+  
+  /* --- 3. 英雄卡片 (Hero Card) --- */
+  .hero-card {
+    background: #fff;
+    border-radius: 30rpx;
+    padding: 60rpx 40rpx;
+    box-shadow: 0 20rpx 60rpx rgba(118, 75, 162, 0.15); /* 带一点紫色的投影 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    /* 动画初始状态 */
+    opacity: 0;
+  }
+  
+  /* --- 4. 撞色图标 --- */
+  .icon-circle {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: 50%;
+    /* 撞色设计：使用暖色调渐变（橙色/珊瑚红）对比背景的冷色调 */
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40rpx;
+    box-shadow: 0 10rpx 20rpx rgba(255, 154, 158, 0.4); /* 发光效果 */
+  }
+  
+  .emoji {
+    font-size: 64rpx;
+  }
+  
+  /* --- 5. 文字排版 --- */
+  .card-label {
+    font-size: 30rpx;
+    color: #718096;
+    margin-bottom: 20rpx;
+    font-weight: 500;
+  }
+  
+  /* 核心 Email 样式 */
+  .email-text {
+    font-size: 50rpx; /* 字号极大 */
+    font-weight: 900; /* 极粗 */
+    color: #2d3748;
+    margin-bottom: 60rpx;
+    word-break: break-all; /* 防止长邮箱撑破屏幕 */
+    font-family: 'Courier New', Courier, monospace; /* 稍微带点科技感的字体 */
+    border-bottom: 4rpx solid #ebf4ff; /* 底部装饰线 */
+    padding-bottom: 10rpx;
+  }
+  
+  /* --- 6. 交互按钮 --- */
+  .copy-btn {
+    width: 100%;
+    height: 100rpx;
+    line-height: 100rpx;
+    border-radius: 50rpx;
+    /* 按钮也采用冷色调渐变，呼应顶部背景，但更亮 */
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 34rpx;
+    font-weight: bold;
+    box-shadow: 0 10rpx 25rpx rgba(102, 126, 234, 0.4);
+    border: none;
+    transition: transform 0.2s;
+  }
+  
+  .btn-hover {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+  
+  /* --- 7. 进场动画 --- */
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(50rpx);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slideUpFade 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }

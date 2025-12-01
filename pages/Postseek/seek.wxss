@@ -1,0 +1,231 @@
+/* 全局背景与字体 */
+page {
+    background-color: #f5f7fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Segoe UI, Arial, Roboto, 'PingFang SC', sans-serif;
+    box-sizing: border-box;
+    color: #333;
+  }
+  
+  .page-container {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 60rpx;
+  }
+  
+  /* 1. 顶部渐变背景 */
+  .header-bg {
+    height: 280rpx; /* 稍微调矮一点，留出更多空间给表单 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-bottom-left-radius: 40rpx;
+    border-bottom-right-radius: 40rpx;
+    padding: 40rpx;
+    color: #fff;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0;
+    box-sizing: border-box;
+  }
+  
+  .page-title {
+    font-size: 44rpx;
+    font-weight: bold;
+    display: block;
+    letter-spacing: 2rpx;
+  }
+  
+  .page-subtitle {
+    font-size: 22rpx;
+    opacity: 0.8;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 2rpx;
+    margin-top: 8rpx;
+    display: block;
+  }
+  
+  /* 2. 内容容器 */
+  .content-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 0 30rpx;
+    margin-top: 160rpx; /* 卡片上移覆盖背景 */
+  }
+  
+  /* 3. 卡片通用样式 */
+  .info-card {
+    background: #fff;
+    border-radius: 24rpx;
+    padding: 30rpx; /* 内部间距 */
+    margin-bottom: 30rpx;
+    box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.05);
+    opacity: 0; /* 用于动画 */
+  }
+  
+  .card-header {
+    margin-bottom: 24rpx;
+    border-bottom: 2rpx solid #f0f2f5;
+    padding-bottom: 16rpx;
+  }
+  
+  .card-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #2d3748;
+    position: relative;
+    padding-left: 20rpx;
+  }
+  
+  /* 标题前的小竖条装饰 */
+  .card-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6rpx;
+    width: 8rpx;
+    height: 30rpx;
+    background: #667eea;
+    border-radius: 4rpx;
+  }
+  
+  /* 4. 表单项样式 */
+  .form-item {
+    display: flex;
+    align-items: center;
+    padding: 24rpx 0;
+    border-bottom: 1rpx solid #f7f7f7;
+  }
+  
+  .form-item.no-border {
+    border-bottom: none;
+  }
+  
+  .form-item.switch-item {
+    justify-content: space-between;
+  }
+  
+  .label {
+    width: 160rpx; /* 固定宽度对齐 */
+    font-size: 28rpx;
+    color: #718096;
+    flex-shrink: 0;
+  }
+  
+  /* 输入框样式 */
+  .input-text {
+    flex: 1;
+    font-size: 28rpx;
+    color: #2d3748;
+    height: 40rpx;
+  }
+  
+  .input-group {
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* 扫码按钮 */
+  .scan-btn {
+    padding: 10rpx;
+    display: flex;
+    align-items: center;
+  }
+  
+  .scan-icon {
+    width: 44rpx;
+    height: 44rpx;
+    opacity: 0.8;
+  }
+  
+  /* 价格输入特殊样式 */
+  .price-input-wrapper {
+    display: flex;
+    align-items: center;
+  }
+  
+  .currency {
+    color: #e53e3e;
+    font-weight: bold;
+    font-size: 32rpx;
+    margin-right: 10rpx;
+  }
+  
+  .price-input {
+    color: #e53e3e;
+    font-weight: bold;
+    font-size: 32rpx;
+  }
+  
+  /* Picker 样式 */
+  .picker-box {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .picker-text {
+    font-size: 28rpx;
+    color: #2d3748;
+  }
+  
+  .arrow-right {
+    color: #cbd5e0;
+    font-family: monospace;
+    font-weight: bold;
+  }
+  
+  /* 5. 提交按钮区域 */
+  .submit-container {
+    margin-top: 40rpx;
+    margin-bottom: 60rpx;
+    opacity: 0;
+  }
+  
+  .submit-btn {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 32rpx;
+    font-weight: 600;
+    border-radius: 50rpx; /* 胶囊形状 */
+    border: none;
+    box-shadow: 0 10rpx 20rpx rgba(118, 75, 162, 0.3);
+    height: 96rpx;
+    line-height: 96rpx;
+    transition: all 0.3s;
+  }
+  
+  .submit-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 5rpx 10rpx rgba(118, 75, 162, 0.3);
+  }
+  
+  /* 禁用状态 */
+  .submit-btn.disabled {
+    background: #cbd5e0;
+    color: #fff;
+    box-shadow: none;
+  }
+  
+  .submit-btn[disabled] {
+    background: #cbd5e0 !important;
+    color: #fff !important;
+  }
+  
+  /* 6. 动画 */
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(40rpx);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slideUpFade 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }

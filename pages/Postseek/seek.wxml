@@ -1,0 +1,117 @@
+<!--post.wxml-->
+<view class="page-container">
+  <!-- 顶部装饰背景 -->
+  <view class="header-bg">
+    <view class="header-content">
+      <text class="page-title">发布求购</text>
+      <text class="page-subtitle">Post Request</text>
+    </view>
+  </view>
+
+  <view class="content-wrapper">
+    
+    <!-- 卡片1：核心书籍信息 -->
+    <view class="info-card animate-slide-up" style="animation-delay: 0.1s;">
+      <view class="card-header">
+        <text class="card-title">书籍基础信息</text>
+      </view>
+
+      <!-- ISBN 扫码行 -->
+      <view class="form-item">
+        <text class="label">ISBN</text>
+        <view class="input-group">
+          <input class="input-text" placeholder="请输入或扫码" bindblur="inputBookISBN" value="{{bookISBN}}" />
+          <view class="scan-btn" bindtap="scanBookISBN">
+            <image src="../../images/scan.png" mode="aspectFit" class="scan-icon"></image>
+          </view>
+        </view>
+      </view>
+
+      <!-- 书名 -->
+      <view class="form-item">
+        <text class="label">书名</text>
+        <input class="input-text" placeholder="请输入书名" bindinput="bindBookNameInput" value="{{bookName}}" />
+      </view>
+
+      <!-- 作者 -->
+      <view class="form-item">
+        <text class="label">作者</text>
+        <input class="input-text" placeholder="请输入作者" bindinput="bindBookAuthorInput" value="{{bookAuthor}}" />
+      </view>
+
+      <!-- 出版社 -->
+      <view class="form-item">
+        <text class="label">出版社</text>
+        <input class="input-text" placeholder="请输入出版社" bindinput="bindBookPressInput" value="{{bookPress}}" />
+      </view>
+    </view>
+
+    <!-- 卡片2：交易与分类 -->
+    <view class="info-card animate-slide-up" style="animation-delay: 0.2s;">
+      <view class="card-header">
+        <text class="card-title">交易详情</text>
+      </view>
+
+      <!-- 价格 (重点展示) -->
+      <view class="form-item">
+        <text class="label">求购价</text>
+        <view class="price-input-wrapper">
+          <text class="currency">¥</text>
+          <input class="input-text price-input" placeholder="0.00" bindinput="bindBookPriceInput" value="{{bookPrice}}" type="digit" />
+        </view>
+      </view>
+
+      <!-- 图书类型 Picker -->
+      <view class="form-item">
+        <text class="label">图书类型</text>
+        <picker bindchange="bindBookTypeChange" value="{{bookType}}" range="{{bookTypes}}" class="picker-box">
+          <view class="picker-text">{{bookTypes[bookType]}}</view>
+          <text class="arrow-right">></text>
+        </picker>
+      </view>
+
+      <!-- 校区 Picker -->
+      <view class="form-item">
+        <text class="label">校区</text>
+        <picker bindchange="bindCampusChange" value="{{campusIndex}}" range="{{campus}}" class="picker-box">
+          <view class="picker-text">{{campus[campusIndex]}}</view>
+          <text class="arrow-right">></text>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 卡片3：补充信息 -->
+    <view class="info-card animate-slide-up" style="animation-delay: 0.3s;">
+      
+      <!-- 是否教材开关 -->
+      <view class="form-item switch-item">
+        <text class="label">是否为教材</text>
+        <switch color="#667eea" checked="{{isTextbook}}" bindchange="bindNeedCourse" />
+      </view>
+
+      <!-- 课程名称 (条件渲染) -->
+      <view class="form-item" wx:if="{{isTextbook}}">
+        <text class="label">课程名称</text>
+        <input class="input-text" placeholder="请输入相应的课程名称" bindinput="bindCourseInput" value="{{courseName}}" />
+      </view>
+
+      <!-- 备注 -->
+      <view class="form-item no-border">
+        <text class="label">备注</text>
+        <input class="input-text" bindinput="bindPostRemarkInput" placeholder="选填，输入对书籍的期望" value="{{postRemark}}" />
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-container animate-slide-up" style="animation-delay: 0.4s;">
+      <button 
+        class="submit-btn {{ (bookISBN == ''||bookName == ''||bookAuthor == ''||bookPress == ''||bookPrice == ''||(isTextbook==true&&courseName=='')||buttonLoading) ? 'disabled' : '' }}" 
+        disabled="{{bookISBN == ''||bookName == ''||bookAuthor == ''||bookPress == ''||bookPrice == ''||(isTextbook==true&&courseName=='')||buttonLoading ? true : false}}" 
+        loading="{{buttonLoading}}" 
+        bindtap="bindSubmit">
+        发布到求购广场
+      </button>
+    </view>
+
+  </view>
+</view>

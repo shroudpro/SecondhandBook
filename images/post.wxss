@@ -1,0 +1,83 @@
+/* post.wxss */
+
+.title{
+    display: flex;
+    flex-direction: row;
+}
+
+.title_right{
+    display: flex;
+    flex-direction: column;
+}
+
+/* 整体标题 */
+.weui-cells__title {
+    font-size: 14px;
+    color: #888;
+    margin: 10px 15px;
+}
+
+/* ISBN 区域扫码图标 */
+.weui-vcode-img {
+    width: 40px;
+    height: 40px;
+}
+
+/* 图书预览 panel */
+.title {
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+}
+
+.title_image {
+    flex: 0 0 auto;
+    margin-right: 15px;
+}
+
+.title_right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* 书籍封面 */
+.book-img {
+    width: 125px;
+    height: 200px;
+    border: 1px solid #eee;
+    border-radius: 4px;
+}
+
+/* weui 输入区域微调 */
+.weui-cell__hd .weui-label {
+    min-width: 70px;
+    font-size: 14px;
+    color: #333;
+}
+
+.weui-input {
+    font-size: 14px;
+    color: #333;
+}
+
+/* picker 的展示样式 */
+.weui-select {
+    font-size: 14px;
+    padding: 5px 0;
+    color: #333;
+}
+
+/* 提交按钮样式覆盖补充 */
+button[type="primary"] {
+    margin: 20px 15px;
+    background-color: #1AAD19;
+    color: #fff;
+    border-radius: 4px;
+}
+
+button[disabled] {
+    background-color: #ccc;
+    color: #fff;
+}

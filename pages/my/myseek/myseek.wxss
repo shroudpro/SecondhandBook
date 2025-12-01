@@ -1,0 +1,219 @@
+/* 全局背景 */
+page {
+    background-color: #f5f7fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+    box-sizing: border-box;
+    padding: 30rpx;
+  }
+  
+  /* --- 空状态 --- */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 150rpx;
+    opacity: 0;
+    animation: fadeIn 0.8s forwards;
+  }
+  
+  .empty-image {
+    width: 240rpx;
+    height: 240rpx;
+    margin-bottom: 30rpx;
+    opacity: 0.8;
+  }
+  
+  .empty-text {
+    color: #a0aec0;
+    font-size: 30rpx;
+    letter-spacing: 2rpx;
+  }
+  
+  /* --- 书籍列表容器 --- */
+  .book-list {
+    padding-bottom: 40rpx;
+  }
+  
+  /* --- 书籍卡片 --- */
+  .book-card {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 30rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    
+    /* 进场动画 */
+    opacity: 0;
+    animation: slideUpFade 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  
+  /* 利用 nth-child 实现简单的阶梯延迟动画效果 (前5个) */
+  .book-card:nth-child(1) { animation-delay: 0.1s; }
+  .book-card:nth-child(2) { animation-delay: 0.2s; }
+  .book-card:nth-child(3) { animation-delay: 0.3s; }
+  .book-card:nth-child(4) { animation-delay: 0.4s; }
+  .book-card:nth-child(5) { animation-delay: 0.5s; }
+  
+  /* 卡片头部：日期与删除 */
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx 30rpx;
+    border-bottom: 1rpx solid #f0f2f5;
+  }
+  
+  .book-date {
+    font-size: 24rpx;
+    color: #a0aec0;
+  }
+  
+  .delete-button {
+    font-size: 26rpx;
+    color: #ff6b6b; /* 珊瑚红 */
+    padding: 6rpx 16rpx;
+    background: rgba(255, 107, 107, 0.1);
+    border-radius: 30rpx;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  
+  .delete-button:active {
+    background: #ff6b6b;
+    color: #fff;
+  }
+  
+  /* 卡片主体 */
+  .card-body {
+    padding: 30rpx;
+  }
+  
+  /* 通用行布局：两端对齐 */
+  .book-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12rpx;
+  }
+  
+  /* 第一行：标题与价格 */
+  .book-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #2d3748;
+    flex: 1;
+    margin-right: 20rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis; /* 标题过长省略 */
+  }
+  
+  .book-price {
+    font-size: 36rpx;
+    color: #e53e3e; /* 醒目的红色 */
+    font-weight: 800;
+    font-family: 'DIN Alternate', sans-serif;
+  }
+  
+  /* 第二行：作者与状态 */
+  .book-author {
+    font-size: 26rpx;
+    color: #718096;
+    flex: 1;
+  }
+  
+  .book-condition {
+    font-size: 22rpx;
+    color: #667eea; /* 呼应主题色 */
+    background: #ebf4ff;
+    padding: 4rpx 12rpx;
+    border-radius: 8rpx;
+    font-weight: 600;
+  }
+  
+  /* --- 详细信息区域 (紧凑网格) --- */
+  .book-details {
+    margin-top: 24rpx;
+    background: #f7fafc; /* 浅灰背景块 */
+    border-radius: 12rpx;
+    padding: 20rpx;
+    
+    /* 使用 Grid 布局实现两列排布 */
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 16rpx 20rpx; /* 行间距 列间距 */
+  }
+  
+  .detail-item {
+    display: flex;
+    align-items: flex-start;
+    font-size: 24rpx;
+    line-height: 1.4;
+    overflow: hidden;
+  }
+  
+  /* 备注独占一行 */
+  .detail-item:last-child {
+    grid-column: span 2; 
+    border-top: 1rpx dashed #e2e8f0; /* 虚线分隔 */
+    padding-top: 12rpx;
+    margin-top: 4rpx;
+  }
+  
+  .detail-label {
+    color: #a0aec0;
+    margin-right: 10rpx;
+    white-space: nowrap; /* 标签不换行 */
+  }
+  
+  .detail-value {
+    color: #4a5568;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  
+  .detail-item:last-child .detail-value {
+    white-space: normal; /* 备注允许换行 */
+    color: #718096;
+  }
+  .title {
+    display: block; /* 让margin生效 */
+    font-size: 44rpx; /* 大号字体 */
+    font-weight: 800; /* 加粗 */
+    color: #2d3748; /* 深灰，不完全黑 */
+    margin-bottom: 30rpx; /* 与下方列表拉开距离 */
+    margin-top: 10rpx;
+    padding-left: 24rpx; /* 给左侧装饰条留空位 */
+    position: relative; /* 用于定位装饰条 */
+    letter-spacing: 2rpx; /* 字间距稍微拉开一点点 */
+  }
+  
+  /* 左侧的渐变竖条装饰 - 呼应你之前的蓝紫风格 */
+  .title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15%; /* 稍微居中一点 */
+    height: 70%; /* 不需要和字一样高，稍微短点更精致 */
+    width: 10rpx; /* 竖条宽度 */
+    background: linear-gradient(to bottom, #667eea, #764ba2); /* 蓝紫渐变 */
+    border-radius: 6rpx; /* 圆角 */
+  }
+  /* 动画关键帧 */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(30rpx);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }

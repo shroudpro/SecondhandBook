@@ -1,0 +1,29 @@
+{
+    "condition": {
+        "miniprogram": {
+            "list": [
+                {
+                    "name": "SEEK",
+                    "pathName": "pages/Postseek/seek",
+                    "query": "",
+                    "scene": null,
+                    "launchMode": "default"
+                },
+                {
+                    "name": "Requests",
+                    "pathName": "pages/Requests/Requests",
+                    "query": "",
+                    "scene": null,
+                    "launchMode": "default"
+                },
+                {
+                    "name": "登录",
+                    "pathName": "pages/auth/index",
+                    "query": "",
+                    "scene": null,
+                    "launchMode": "default"
+                }
+            ]
+        }
+    }
+}

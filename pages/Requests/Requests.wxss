@@ -1,0 +1,172 @@
+page{
+    background: #f5f7fa;
+    padding: 0;
+    font-family: -apple-system-font,Helvetica Neue,PingFang SC,sans-serif;
+  }
+  
+  /* 1. 顶部渐变标题栏 */
+  .top-bar{
+    height: 180rpx;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 0 0 32rpx 32rpx;
+    box-shadow: 0 8rpx 24rpx rgba(102,126,234,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24rpx;
+  }
+  .top-title{
+    font-size: 40rpx;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 2rpx;
+  }
+  
+  /* 2. 空状态 */
+  .empty-state{
+    margin-top: 120rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .empty-image{
+    width: 240rpx;
+    height: 240rpx;
+    opacity: .55;
+  }
+  .empty-text{
+    margin-top: 24rpx;
+    font-size: 30rpx;
+    color: #a8b0c0;
+  }
+  
+  /* 3. 卡片列表 */
+  .book-list{
+    padding: 0 24rpx;
+    display: grid;
+    gap: 24rpx;
+  }
+  
+  /* 4. 单张卡片 */
+  .book-card{
+    background: #fff;
+    border-radius: 24rpx;
+    overflow: hidden;
+    box-shadow: 0 6rpx 20rpx rgba(0,0,0,.06);
+    transition: transform .25s;
+  }
+  .book-card:active{
+    transform: scale(.97);
+  }
+  
+  /* 5. 卡片头部 */
+  .card-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18rpx 28rpx;
+    background: #f8f9fc;
+    border-bottom: 1rpx solid #eef0f4;
+  }
+  .book-date{
+    font-size: 26rpx;
+    color: #8a94a6;
+  }
+  .delete-button{
+    font-size: 28rpx;
+    color: #ff4d4f;
+    padding: 6rpx 12rpx;
+    border-radius: 8rpx;
+    transition: background .2s;
+  }
+  .delete-button:active{
+    background: rgba(255,77,79,.08);
+  }
+  
+  /* 6. 卡片主体 */
+  .card-body{
+    padding: 28rpx;
+  }
+  .book-info-row{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12rpx;
+  }
+  .book-title{
+    flex: 1;
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  .book-price{
+    font-size: 34rpx;
+    font-weight: 600;
+    color: #ff4d4f;
+  }
+  .book-author,
+  .book-condition{
+    font-size: 28rpx;
+    color: #7f8c8d;
+  }
+  
+  /* 7. 详情区域 */
+  .book-details{
+    margin-top: 24rpx;
+    padding-top: 24rpx;
+    border-top: 1rpx dashed #e0e6ed;
+  }
+  .detail-item{
+    display: flex;
+    margin-bottom: 10rpx;
+  }
+  .detail-label{
+    width: 120rpx;
+    font-size: 26rpx;
+    color: #95a5a6;
+  }
+  .detail-value{
+    flex: 1;
+    font-size: 28rpx;
+    color: #34495e;
+  }
+  
+  /* 8. 梯队淡入动画 */
+  @keyframes fadeInUp{
+    from{
+      opacity: 0;
+      transform: translateY(40rpx);
+    }
+    to{
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .fade-in{
+    animation: fadeInUp .5s ease both;
+  }
+  /* 悬浮按钮 */
+  /* 底部居中发布按钮 */
+  .fab-btn{
+    position: fixed;
+    bottom: 60rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200rpx;
+    height: 88rpx;
+    border-radius: 44rpx;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 8rpx 24rpx rgba(102,126,234,.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .25s;
+  }
+  .fab-btn:active{
+    transform: translateX(-50%) scale(.92);
+    box-shadow: 0 4rpx 16rpx rgba(102,126,234,.3);
+  }
+  .fab-text{
+    font-size: 32rpx;
+    color: #fff;
+    font-weight: 500;
+  }

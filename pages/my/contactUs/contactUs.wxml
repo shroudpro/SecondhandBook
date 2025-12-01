@@ -1,0 +1,34 @@
+
+<!--contactUs.wxml-->
+<view class="page-container">
+  <!-- 顶部背景：保持统一风格 -->
+  <view class="header-bg">
+    <view class="header-content">
+      <text class="page-title">联系我们</text>
+      <text class="page-subtitle">Get in Touch</text>
+    </view>
+  </view>
+
+  <view class="content-wrapper">
+    <!-- 巨大的主卡片 -->
+    <view class="hero-card animate-slide-up">
+      
+      <!-- 撞色装饰图标 -->
+      <view class="icon-circle">
+        <text class="emoji">✉️</text>
+      </view>
+
+      <!-- 引导文案 -->
+      <text class="card-label">有任何问题，欢迎邮件咨询</text>
+
+      <!-- 核心内容：Email (超大字号) -->
+      <text class="email-text">{{ email }}</text>
+
+      <!-- 复制按钮 -->
+      <button class="copy-btn" hover-class="btn-hover" bindtap="copyemail">
+        一键复制邮箱
+      </button>
+
+    </view>
+  </view>
+</view>

@@ -1,0 +1,92 @@
+<!-- 顶部搜索区域 -->
+<view class="search-container">
+  <!-- 保持原图片引用 -->
+  <image class="search_ico" src="/images/BUPT.png" mode="aspectFit"></image>
+  
+  <!-- 搜索按钮伪装成输入框 -->
+  <button class="search-button" bindtap="goSearch">
+    <text class="search-icon">🔍</text> 搜索例如：考研
+  </button>
+</view>
+
+<!-- 页面标题/功能栏 -->
+<view class="bar">
+  <view class="review">
+    <text bind:tap="goRequest">求购广场</text> 
+  </view>
+</view>
+
+<!-- 分类栏 (横向滚动) -->
+<view class="category-container">
+  <scroll-view scroll-x="true" class="category-scroll" enable-flex="true">
+    <view class="category-extra">
+      <view
+        wx:for="{{bookTypes}}"
+        wx:for-index="idx"
+        wx:key="{{idx}}"
+        class="category-item {{bookType == idx ? 'active' : ''}}"
+        bindtap="bindBookTypeChange"
+        data-index="{{idx}}"
+      >
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 书籍列表 -->
+<view class="book-list">
+  <view wx:for="{{ filteredJsonList }}" wx:key="id" class="book-card animate-slide-up" style="animation-delay: {{index * 0.1}}s;" bindtap="goBookDetail" data-id="{{ item.id }}">
+    
+    <!-- 卡片头部：日期与删除 -->
+    <view class="card-header">
+      <text class="book-date">{{ item.dateAdd }}</text>
+    </view>
+    
+    <!-- 卡片主体 -->
+    <view class="card-body">
+      <!-- 第一行：标题与价格 -->
+      <view class="book-info-row">
+        <text class="book-title">{{ item.content.title }}</text>
+        <text class="book-price">¥{{ item.content.sellPrice }}</text>
+      </view>
+      
+      <!-- 第二行：作者与状态 -->
+      <view class="book-info-row">
+        <text class="book-author">{{ item.content.author }}</text>
+        <text class="book-condition">{{ item.content.condition }}</text>
+      </view>
+      
+      <!-- 详情网格 (带背景色) -->
+      <view class="book-details">
+        <view class="detail-item">
+          <text class="detail-label">ISBN:</text>
+          <text class="detail-value">{{ item.content.isbn }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">出版社:</text>
+          <text class="detail-value">{{ item.content.publisher }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">校区:</text>
+          <text class="detail-value">{{ item.content.campus }}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">课程:</text>
+          <text class="detail-value">{{ item.content.courseName }}</text>
+        </view>
+        <!-- 备注独占一行 -->
+        <view class="detail-item full-width">
+          <text class="detail-label">备注:</text>
+          <text class="detail-value">{{ item.content.remark || '无' }}</text>
+        </view>
+        
+        <!-- 卖家信息整合在底部右侧 -->
+        <view class="seller-info">
+          <text class="seller-label">卖家:</text>
+          <text class="seller-value">{{ username }}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,62 @@
+<view class="page-container">
+  <!-- 1. 顶部渐变背景区域 -->
+  <view class="header-bg">
+    <view class="header-content animate-fade-in">
+      <text class="page-title">我的收藏</text>
+      <text class="page-subtitle">My Collections</text>
+    </view>
+    <!-- 装饰性圆弧，如果 CSS border-radius 不够明显可以用图片，这里用 CSS -->
+  </view>
+
+  <!-- 2. 内容容器（向上偏移覆盖背景） -->
+  <view class="content-wrapper">
+    
+    <!-- 有数据状态 -->
+    <block wx:if="{{collectedBooks.length > 0}}">
+      <view class="book-list">
+        <!-- 循环书籍列表 -->
+        <!-- style="animation-delay" 实现交错动画效果 -->
+        <view 
+          class="book-item animate-slide-up" 
+          wx:for="{{collectedBooks}}" 
+          wx:key="id" 
+          bindtap="navigateToDetail" 
+          data-id="{{item.id}}"
+          style="animation-delay: {{index * 0.1}}s"
+        >
+          
+          <!-- 左侧：主要信息 -->
+          <view class="book-main">
+            <view class="title-row">
+              <text class="book-title">{{item.content.title}}</text>
+              <!-- 状态标签 -->
+              <text class="book-status" wx:if="{{item.content.status}}">{{item.content.status}}</text>
+            </view>
+            <text class="book-author">{{item.content.author}}</text>
+            <text class="book-isbn">ISBN: {{item.content.isbn || '暂无'}}</text>
+          </view>
+
+          <!-- 右侧：价格与箭头 -->
+          <view class="book-side">
+            <view class="price-section">
+              <text class="price-symbol">¥</text>
+              <text class="price-num">{{item.content.sellPrice}}</text>
+            </view>
+            <text class="arrow-icon">></text>
+          </view>
+
+        </view>
+      </view>
+    </block>
+
+    <!-- 无数据状态 -->
+    <block wx:else>
+      <view class="empty-tip animate-slide-up">
+        <image src="/assets/empty_box.png" mode="aspectFit" class="empty-img"></image>
+        <text>还没有收藏任何书籍哦</text>
+        <text class="empty-sub">去看看广场上的新书吧</text>
+      </view>
+    </block>
+
+  </view>
+</view>

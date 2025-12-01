@@ -1,0 +1,229 @@
+/* ================== 全局设置 ================== */
+page {
+    background-color: #f5f7fa;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+    box-sizing: border-box;
+  }
+  
+  .page-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  /* ================== 顶部渐变背景 ================== */
+  .header-bg {
+    /* 核心：参考图片的蓝紫渐变 */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 420rpx; /* 增加高度，给卡片留出覆盖空间 */
+    padding: 60rpx 40rpx;
+    border-bottom-left-radius: 60rpx;
+    border-bottom-right-radius: 60rpx;
+    position: relative;
+    z-index: 0;
+    box-shadow: 0 10rpx 30rpx rgba(118, 75, 162, 0.3); /* 增加底部投影 */
+  }
+  
+  .header-content {
+    margin-top: 40rpx;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .page-title {
+    color: #fff;
+    font-size: 56rpx;
+    font-weight: bold;
+    letter-spacing: 2rpx;
+    text-shadow: 0 4rpx 8rpx rgba(0,0,0,0.1);
+  }
+  
+  .page-subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 24rpx;
+    margin-top: 10rpx;
+    text-transform: uppercase;
+    letter-spacing: 4rpx;
+    font-weight: 300;
+  }
+  
+  /* ================== 内容容器 (重叠效果核心) ================== */
+  .content-wrapper {
+    position: relative;
+    z-index: 1;
+    padding: 0 30rpx;
+    /* 核心：负边距让内容向上提，盖住背景 */
+    margin-top: -120rpx; 
+    padding-bottom: 60rpx;
+  }
+  
+  /* ================== 书籍列表与卡片 ================== */
+  .book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24rpx;
+  }
+  
+  .book-item {
+    background: #fff;
+    border-radius: 24rpx;
+    padding: 36rpx;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* 柔和的弥散阴影，参考图片风格 */
+    box-shadow: 0 8rpx 24rpx rgba(163, 177, 198, 0.12);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* 点击反馈 */
+  .book-item:active {
+    transform: scale(0.98);
+    background-color: #fafafa;
+  }
+  
+  /* 左侧内容 */
+  .book-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-right: 20rpx;
+  }
+  
+  .title-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12rpx;
+  }
+  
+  .book-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #2d3748;
+    margin-right: 16rpx;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+  }
+  
+  /* 状态小标签 */
+  .book-status {
+    font-size: 20rpx;
+    color: #764ba2;
+    background: rgba(118, 75, 162, 0.1);
+    padding: 4rpx 12rpx;
+    border-radius: 8rpx;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  
+  .book-author {
+    font-size: 26rpx;
+    color: #718096;
+    margin-bottom: 8rpx;
+  }
+  
+  .book-isbn {
+    font-size: 22rpx;
+    color: #a0aec0;
+    font-family: 'Courier New', monospace;
+  }
+  
+  /* 右侧价格区域 */
+  .book-side {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .price-section {
+    display: flex;
+    align-items: baseline;
+    margin-right: 16rpx;
+  }
+  
+  .price-symbol {
+    font-size: 28rpx;
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-right: 4rpx;
+  }
+  
+  .price-num {
+    font-size: 40rpx;
+    color: #ff6b6b;
+    font-weight: 800;
+    font-family: 'DIN Alternate', sans-serif;
+  }
+  
+  .arrow-icon {
+    color: #cbd5e0;
+    font-size: 28rpx;
+    font-weight: bold;
+  }
+  
+  /* ================== 动画效果 ================== */
+  /* 定义关键帧 */
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(60rpx);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  /* 应用动画类 */
+  .animate-slide-up {
+    opacity: 0; /* 初始隐藏 */
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  /* ================== 空状态 ================== */
+  .empty-tip {
+    background: #fff;
+    border-radius: 24rpx;
+    padding: 80rpx 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8rpx 24rpx rgba(163, 177, 198, 0.12);
+  }
+  
+  /* 如果没有图片，可以用背景色块代替占位 */
+  .empty-img {
+    width: 240rpx;
+    height: 240rpx;
+    margin-bottom: 30rpx;
+    background-color: #f7fafc; 
+    border-radius: 50%;
+  }
+  
+  .empty-tip text {
+    color: #718096;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-bottom: 10rpx;
+  }
+  
+  .empty-tip .empty-sub {
+    font-size: 24rpx;
+    color: #cbd5e0;
+  }

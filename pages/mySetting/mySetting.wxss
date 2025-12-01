@@ -1,0 +1,4 @@
+/* pages/my/mySetting/mySetting.wxss */
+.weui-cell__ft button {
+    margin-right: 10px;
+  }

@@ -1,0 +1,70 @@
+.search-input-container {
+    padding: 10px;
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .search-button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+  }
+  
+  .book-list {
+    padding: 10px;
+  }
+  
+  .book-card {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    padding: 10px;
+  }
+  
+  .card-header, .card-body {
+    margin-bottom: 5px;
+  }
+  
+  .book-title, .book-date, .book-author, .book-condition, .book-price {
+    font-size: 16px;
+  }
+  
+  .book-details {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .detail-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+  
+  .detail-label {
+    font-weight: bold;
+  }
+  
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .empty-image {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 10px;
+  }
+  
+  .empty-text {
+    font-size: 18px;
+  }
+  

@@ -1,0 +1,85 @@
+<view class="page-container">
+  <!-- 顶部装饰背景 -->
+  <view class="header-bg">
+    <view class="header-content">
+      <text class="page-title">书籍详情</text>
+      <text class="page-subtitle">Book Details</text>
+    </view>
+  </view>
+
+  <view class="content-wrapper">
+    <!-- 书籍信息卡片 (延迟动画 1) -->
+    <view class="info-card book-card animate-slide-up" style="animation-delay: 0.1s;">
+      
+      <!-- 书名单独高亮展示 -->
+      <view class="book-header">
+        <view class="book-title">{{ book.content.title }}</view>
+        <view class="book-status">{{ book.content.condition }}</view>
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="info-grid">
+        <view class="info-row">
+          <text class="label">作者</text>
+          <text class="value">{{ book.content.author }}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">ISBN</text>
+          <text class="value">{{ book.content.isbn }}</text>
+        </view>
+        <view class="info-row full-width">
+          <text class="label">备注</text>
+          <text class="value remark-text">{{ book.content.remark || '暂无备注' }}</text>
+        </view>
+      </view>
+
+      <view class="price-section">
+        <text class="price-label">卖家出价</text>
+        <text class="price-symbol">¥</text>
+        <text class="price-num">{{ book.content.sellPrice }}</text>
+      </view>
+    </view>
+
+    <!-- 卖家信息卡片 (延迟动画 2) -->
+    <view class="info-card seller-card animate-slide-up" style="animation-delay: 0.2s;">
+      <view class="card-title-row">
+        <view class="icon-box">👤</view>
+        <text class="section-title">卖家信息</text>
+      </view>
+      
+      <view class="seller-name-row">
+        <text class="label">昵称</text>
+        <text class="value bold">{{ sellername }}</text>
+      </view>
+
+      <!-- 联系方式区域，模拟可点击效果 -->
+      <view class="contact-list">
+        <view class="contact-item" hover-class="hover-btn" wx:if="{{sellerQQ}}">
+          <view class="contact-icon qq-bg">QQ</view>
+          <text class="contact-text">{{ sellerQQ }}</text>
+          <text class="copy-hint" bind:tap="copyQQ">复制</text>
+        </view>
+        
+        <view class="contact-item" hover-class="hover-btn" wx:if="{{sellerWechat}}">
+          <view class="contact-icon wx-bg">微信</view>
+          <text class="contact-text">{{ sellerWechat }}</text>
+          <text class="copy-hint" bind:tap="copyWechat">复制</text>
+        </view>
+        
+        <view class="contact-item" hover-class="hover-btn" wx:if="{{sellerPhone}}">
+          <view class="contact-icon ph-bg">电话</view>
+          <text class="contact-text">{{ sellerPhone }}</text>
+          <text class="copy-hint" bind:tap="copyPhone">复制</text>
+        </view>
+      </view>
+    </view>
+  </view>
+ 
+<view class="collect-section" bindtap="toggleCollect">
+  <view class="collect-btn {{isCollected ? 'collected' : ''}}">
+    <text>{{isCollected ? '已收藏' : '收藏'}}</text>
+  </view>
+</view>
+
+</view>
